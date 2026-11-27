@@ -309,6 +309,7 @@ h2 em, .resource-block h3 em { color: var(--violet); }
 .resource-block { position: relative; overflow: hidden; padding: 28px; border: 1px solid var(--line); border-radius: 6px; }
 .resource-label { color: var(--violet); font-size: 12px; font-weight: 600; letter-spacing: .09em; }
 .resource-block h3 { margin: 18px 0 0; font: 600 30px/1.2 var(--heading-font); }
+.resource-block .button { margin-top: 20px; }
 .course-block { padding-right: 78px; background: #f0e9f6; }
 .course-sparkle { position: absolute; top: 24px; right: 22px; color: #a88ac8; }
 
