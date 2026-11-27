@@ -35,6 +35,7 @@ body {
 
 a { color: inherit; }
 button { font: inherit; }
+[hidden] { display: none !important; }
 
 :focus-visible {
   outline: 2px solid var(--violet);
@@ -79,7 +80,7 @@ button { font: inherit; }
 .wordmark svg { flex: none; }
 
 .masthead-note, .eyebrow, .scene-caption, .footer-tag {
-  font: 600 11px/1.45 var(--text-font);
+  font: 600 12px/1.45 var(--text-font);
   letter-spacing: .09em;
 }
 .masthead-note, .footer-tag { color: var(--muted); }
@@ -90,7 +91,7 @@ button { font: inherit; }
   grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
   align-items: center;
   gap: clamp(28px, 6vw, 83px);
-  padding: clamp(40px, 6.3vw, 85px) 0 38px;
+  padding: clamp(36px, 4.8vw, 62px) 0 48px;
 }
 .eyebrow {
   display: flex;
@@ -156,7 +157,7 @@ h1 em { color: var(--violet); }
   min-height: 36px;
   margin-top: 9px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: .045em;
 }
 .caption-divider { color: #986986; padding-inline: 3px; }
@@ -206,6 +207,111 @@ body[data-motion="paused"] :is(.star, .cursor, .steam) { animation-play-state: p
 }
 .site-footer span span { margin-inline: 3px; color: #8f637f; }
 
+.page-tabs {
+  display: flex;
+  gap: 28px;
+  padding-top: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.page-tab {
+  position: relative;
+  padding: 16px 0;
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.page-tab:hover { color: var(--violet); }
+.page-tab[aria-selected="true"] { color: var(--violet); }
+.page-tab[aria-selected="true"]::after {
+  position: absolute;
+  bottom: -1px;
+  inset-inline: 0;
+  height: 3px;
+  background: var(--violet);
+  content: "";
+}
+.content-panel {
+  padding: 42px 0 64px;
+}
+#consultations { padding-top: 0; }
+.consultation-content { padding-top: 42px; border-top: 1px solid var(--line); }
+.section-heading { max-width: 710px; }
+h2 {
+  margin: 0;
+  font: 600 clamp(34px, 4vw, 46px)/1.12 var(--heading-font);
+  letter-spacing: -.025em;
+}
+h2 em, .resource-block h3 em { color: var(--violet); }
+.section-intro {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.7;
+}
+.consultation-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 50px;
+  margin-top: 34px;
+}
+.topic {
+  display: flex;
+  gap: 16px;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+}
+.topic:first-child { padding-top: 0; border-top: 0; }
+.topic:last-child { padding-bottom: 0; }
+.topic-mark { padding-top: 2px; color: var(--violet); }
+.topic h3 { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.5; }
+.topic p, .resource-block p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.7;
+}
+.booking {
+  padding: 28px;
+  border: 1px solid #cdbce0;
+  border-radius: 6px;
+  background: #f0e9f6;
+  box-shadow: 5px 5px 0 #e9dfed;
+}
+.booking-label { margin: 0; color: var(--violet); font-size: 14px; font-weight: 600; }
+.price {
+  margin: 14px 0 0;
+  font: 600 clamp(27px, 3vw, 35px)/1.2 var(--heading-font);
+  white-space: nowrap;
+}
+.price span { font: 400 .72em var(--text-font); }
+.booking-note, .contact-note { color: var(--muted); font-size: 14px; line-height: 1.6; }
+.booking-note { margin: 9px 0 24px; }
+.contact-note { margin: 14px 0 0; }
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 18px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+}
+.button-primary { width: 100%; color: #fff; background: var(--violet); }
+.button-primary:hover { background: #3e2875; }
+.resources-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 32px; }
+.resource-block { position: relative; overflow: hidden; padding: 28px; border: 1px solid var(--line); border-radius: 6px; }
+.resource-label { color: var(--violet); font-size: 12px; font-weight: 600; letter-spacing: .09em; }
+.resource-block h3 { margin: 18px 0 0; font: 600 30px/1.2 var(--heading-font); }
+.course-block { padding-right: 78px; background: #f0e9f6; }
+.course-sparkle { position: absolute; top: 24px; right: 22px; color: #a88ac8; }
+
 @media (max-width: 800px) {
   .shell { width: min(610px, calc(100% - 42px)); }
   .masthead { min-height: 60px; }
@@ -214,6 +320,11 @@ body[data-motion="paused"] :is(.star, .cursor, .steam) { animation-play-state: p
   .intro { margin-top: 15px; }
   .scene-frame { max-width: 490px; }
   .scene-caption { max-width: 490px; }
+  .consultation-layout { grid-template-columns: 1fr; gap: 28px; }
+  .resources-layout { grid-template-columns: 1fr; }
+  .booking { max-width: 440px; }
+  .content-panel { padding: 30px 0 44px; }
+  .consultation-content { padding-top: 30px; }
 }
 @media (max-width: 575px) {
   .site-footer { flex-wrap: wrap; gap: 5px 16px; }
@@ -221,4 +332,9 @@ body[data-motion="paused"] :is(.star, .cursor, .steam) { animation-play-state: p
 @media (max-width: 350px) {
   .shell { width: calc(100% - 30px); }
   .masthead-note { font-size: 9px; }
+  .page-tabs { gap: 22px; }
+  .page-tab { font-size: 14px; }
+  .booking, .resource-block { padding: 22px; }
+  .course-block { padding-right: 65px; }
+  .course-sparkle { right: 16px; width: 36px; height: 36px; }
 }
